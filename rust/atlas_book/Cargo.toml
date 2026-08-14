@@ -1,0 +1,15 @@
+# ATLAS hot-path order book (Rust)
+# Build: cargo build --release
+# Python binds later via PyO3; this crate is the latency-critical matching core.
+
+[package]
+name = "atlas_book"
+version = "0.1.0"
+edition = "2021"
+
+[lib]
+name = "atlas_book"
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+# pyo3 = { version = "0.22", features = ["extension-module"] }  # enable when binding

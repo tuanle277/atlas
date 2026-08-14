@@ -1,0 +1,78 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: atlas-runtime
+  labels:
+    app: atlas
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: atlas
+  template:
+    metadata:
+      labels:
+        app: atlas
+    spec:
+      containers:
+        - name: atlas
+          image: atlas:0.2.0
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 9108
+              name: metrics
+          env:
+            - name: ATLAS_ENV
+              value: paper
+            - name: ATLAS_EQUITY
+              value: "1000000"
+          resources:
+            requests:
+              cpu: "500m"
+              memory: 1Gi
+            limits:
+              cpu: "2"
+              memory: 4Gi
+          readinessProbe:
+            httpGet:
+              path: /metrics
+              port: metrics
+            initialDelaySeconds: 5
+            periodSeconds: 10
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: atlas-runtime
+spec:
+  selector:
+    app: atlas
+  ports:
+    - name: metrics
+      port: 9108
+      targetPort: 9108
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: atlas-dashboard
+  labels:
+    app: atlas-dashboard
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: atlas-dashboard
+  template:
+    metadata:
+      labels:
+        app: atlas-dashboard
+    spec:
+      containers:
+        - name: dashboard
+          image: atlas:0.2.0
+          command: ["python", "-m", "apps.dashboard"]
+          resources:
+            requests:
+              cpu: "100m"
+              memory: 256Mi

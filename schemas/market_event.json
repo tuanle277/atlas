@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "MarketEvent",
+  "type": "object",
+  "required": ["ts_exchange", "ts_receive", "venue", "symbol", "event_type"],
+  "properties": {
+    "ts_exchange": {"type": "integer"},
+    "ts_receive": {"type": "integer"},
+    "venue": {"type": "string"},
+    "symbol": {"type": "string"},
+    "event_type": {
+      "type": "string",
+      "enum": ["ADD", "MODIFY", "CANCEL", "TRADE", "QUOTE", "HALT", "RESUME", "AUCTION", "REFERENCE", "CORPORATE_ACTION", "SNAPSHOT"]
+    },
+    "sequence_number": {"type": "integer"},
+    "price": {"type": ["number", "null"]},
+    "quantity": {"type": ["number", "null"]},
+    "side": {"type": ["integer", "null"]},
+    "order_id": {"type": ["integer", "null"]}
+  }
+}

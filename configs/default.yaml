@@ -1,0 +1,38 @@
+# Default ATLAS runtime configuration (U.S. equities first)
+
+environment: backtest
+equity: 1000000.0
+horizon: 1min
+symbols:
+  - AAPL
+  - MSFT
+  - GOOGL
+
+risk:
+  max_gross: 2.0
+  max_net: 0.5
+  max_single_name: 0.1
+  max_drawdown: 0.1
+  max_daily_loss: 0.02
+
+portfolio:
+  risk_aversion: 1.0
+  robust_radius: 0.25
+  cvar_weight: 0.0
+  max_leverage: 2.0
+  max_position: 0.1
+
+execution:
+  default_algo: almgren_chriss
+  venues:
+    - PRIMARY
+    - DARK
+    - LIT_B
+
+latency:
+  spike_prob: 0.01
+  spike_mult: 20.0
+
+data:
+  lake_root: data/lake
+  feature_store: data/features

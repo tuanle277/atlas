@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AlphaForecast",
+  "type": "object",
+  "required": ["symbol", "mu", "sigma", "horizon"],
+  "properties": {
+    "symbol": {"type": "string"},
+    "horizon": {"type": "string"},
+    "mu": {"type": "number"},
+    "sigma": {"type": "number"},
+    "quantiles": {
+      "type": "object",
+      "additionalProperties": {"type": "number"}
+    },
+    "fill_prob": {"type": "number"},
+    "adverse_prob": {"type": "number"},
+    "epistemic_uncertainty": {"type": "number"},
+    "half_life_sec": {"type": "number"}
+  }
+}
